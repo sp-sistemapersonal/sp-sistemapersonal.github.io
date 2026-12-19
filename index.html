@@ -228,6 +228,40 @@ body.bajo .fija .barra { padding: 12px 0; }
 .ckVolver b { color: #f2ca50; font-weight: 600; }
 .ckVolver.oculto { display: none; }
 .form { display: grid; gap: 14px; margin-top: 16px; }
+/* Punto 232 · diseño 369: «Tus datos» con Google y el WhatsApp con su país */
+.gTit { display: block; font-size: 14px; color: #a5b0c2; margin-bottom: 8px; }
+.gBoton { min-height: 50px; display: flex; justify-content: center; }
+.gBoton > div { width: 100%; display: flex; justify-content: center; }
+.gFalso { width: 100%; height: 50px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 0; border-radius: 999px; background: #fff; color: #1f1f1f; font: 600 16px "Onest", sans-serif; cursor: default; }
+.gFalso svg { width: 20px; height: 20px; }
+.gMal { margin-top: 6px; font-size: 13.5px; color: #fca5a5; }
+.gCta { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1px solid #3a3a3f; }
+.gIni { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #1e2a44; color: #e6ecf7; font: 700 17px "Onest", sans-serif; }
+.gQuien b { display: block; color: #fff; font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gQuien small { display: block; color: #a1a1aa; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gCambiar { border: 0; background: none; padding: 6px 2px; color: #f2ca50; font: 600 14px "Onest", sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gOk { margin-top: 8px; font-size: 13.5px; color: #5ee596; }
+.gNomFix { margin-top: 12px; }
+.wspFila { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 10px; margin-top: 8px; }
+.wspFila input[type=tel] { margin-top: 0; }
+.pais { height: 50px; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 16px; border-radius: 999px; border: 1px solid var(--borde); background: var(--input); color: var(--ink); font: 600 16px "Onest", sans-serif; cursor: pointer; }
+.pais .fl { margin-left: auto; font-size: 12px; transition: transform .2s; }
+.pais[aria-expanded="true"] .fl { transform: rotate(180deg); }
+.band { display: inline-block; width: 22px; height: 15px; flex: none; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.band svg { display: block; width: 100%; height: 100%; }
+.paises { margin-top: 10px; border: 1px solid #3a3a3f; border-radius: 16px; background: #0e0e10; overflow: hidden; }
+.paises input[type=text] { width: calc(100% - 24px); margin: 12px; height: 46px; }
+.paises ul { list-style: none; margin: 0; padding: 0 0 6px; max-height: 236px; overflow-y: auto; }
+.paises li { display: flex; align-items: center; gap: 10px; padding: 12px 18px; color: #eef1f6; font-size: 15.5px; cursor: pointer; }
+.paises li span.c { margin-left: auto; color: #c7cbd3; font-variant-numeric: tabular-nums; }
+.paises li[aria-selected="true"] { background: rgba(242,202,80,.1); color: #f2ca50; font-weight: 600; }
+.paises li[aria-selected="true"] span.c { color: #f2ca50; }
+.paises li:hover, .paises li.foco { background: rgba(255,255,255,.05); }
+.paises .nada { color: #8a8a93; cursor: default; }
+.wspAyuda { margin-top: 8px; font-size: 13.5px; color: #a1a1aa; line-height: 1.45; }
+/* Antes de elegir la cuenta, lo demás se ve apagado (y no se puede tocar) */
+.form.sinCuenta .wspAyuda, .form.sinCuenta .paises { display: none; }
+.form.sinCuenta .wspC, .form.sinCuenta .ckMed, .form.sinCuenta .acepto, .form.sinCuenta #enviar, .form.sinCuenta #tjIr { opacity: .42; pointer-events: none; }
 .form label { display: block; font-size: 14px; color: #a5b0c2; }
 .acepto { display: flex !important; gap: 10px; align-items: flex-start; font-size: 14px; }
 .acepto input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: #f2ca50; }
@@ -427,6 +461,7 @@ footer a { color: inherit; overflow-wrap: anywhere; }
   .orb { animation: none; }
 }
 </style>
+<script src="https://accounts.google.com/gsi/client" async></script>
 </head>
 <body>
 <div class="fija"><div class="in">
@@ -569,10 +604,20 @@ footer a { color: inherit; overflow-wrap: anywhere; }
     <ol class="ckPasos" aria-label="Pasos"><li class="on">Tus datos</li><li class="on">Cómo pagas</li><li class="p3">Pagar</li></ol>
     <div id="vForm">
       <form id="form" class="form" novalidate>
-        <div><label for="nombre">Nombre completo</label><input id="nombre" type="text" autocomplete="name" maxlength="80" placeholder="María Ríos Castillo" required></div>
-        <div><label for="correo">Tu Gmail (con el que usarás la App)</label><input id="correo" type="email" autocomplete="email" maxlength="120" placeholder="maria.rios@gmail.com" required>
-          <p class="nota-oro">Tu acceso queda en este Gmail. Usa el mismo para entrar<span class="ckT"> y en Hotmart</span>.</p></div>
-        <div><label for="whatsapp">WhatsApp</label><input id="whatsapp" type="tel" autocomplete="tel" maxlength="20" placeholder="+51 987 654 321" required></div>
+        <!-- Punto 232 · diseño 369: el nombre y el Gmail los da Google («Continuar con Google»); el WhatsApp, con su país -->
+        <div class="gTus" id="gTus"><span class="gTit" id="gTit">Tus datos</span>
+          <div id="gAntes"><div class="gBoton" id="gBoton"><button type="button" class="gFalso" id="gFalso" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continuar con Google</button></div>
+            <p class="nota-oro" id="gNota">Elige la cuenta de Google que usarás en tu celular. Tu acceso queda en esa cuenta.</p>
+            <p class="gMal oculto" id="gMal" role="alert"></p></div>
+          <div id="gDespues" class="oculto"><div class="gCta"><span class="gIni" id="gIni" aria-hidden="true">M</span><div class="gQuien"><b id="gNom"></b><small id="gMail"></small></div><button type="button" class="gCambiar" id="gCambiar">Cambiar</button></div>
+            <p class="gOk"><span aria-hidden="true">✓</span> Tu acceso quedará en esta cuenta de Google<span class="ckT"> (usa la misma en Hotmart)</span>.</p>
+            <div class="gNomFix oculto" id="gNomFix"><label for="nombre">Tu nombre completo</label><input id="nombre" type="text" autocomplete="name" maxlength="80" placeholder="María Ríos Castillo"></div></div>
+        </div>
+        <div class="wspC" id="wspC"><label for="whatsapp">WhatsApp</label>
+          <div class="wspFila"><button type="button" class="pais" id="pais" aria-haspopup="listbox" aria-expanded="false" aria-label="País del WhatsApp: Perú, +51"><span class="band" id="paisB"></span><b id="paisC">+51</b><span class="fl" aria-hidden="true">▾</span></button>
+            <input id="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="19" placeholder="987 654 321" required></div>
+          <div class="paises oculto" id="paises"><input id="paisBus" type="text" autocomplete="off" spellcheck="false" maxlength="30" placeholder="Buscar país" aria-label="Buscar país"><ul id="paisL" role="listbox" aria-label="Países"></ul></div>
+          <p class="wspAyuda" id="wspAyuda">Solo el número, sin el +51. Lo usamos solo para confirmar que eres tú.</p></div>
         <div class="trampa" aria-hidden="true"><label for="sitio">Deja esto vacío</label><input id="sitio" type="text" tabindex="-1" autocomplete="off"></div>
         <fieldset class="ckMed"><legend>Cómo pagas</legend>
           <label class="m y"><input type="radio" name="medio" id="mYape" value="yape" checked><span class="r" aria-hidden="true"></span><span class="mt"><b>Yape o Plin</b><small>Escaneas un QR · <span class="nw">activamos de 8 a. m. a 10 p. m.</span></small></span><span class="mp precioVivo" id="ckPY">S/ 39</span></label>
@@ -696,11 +741,13 @@ footer a { color: inherit; overflow-wrap: anywhere; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var TK = "", datos = null;
+  // La librería de Google (punto 232) también usa window.google: se guarda antes el puente a SP WEB
+  var RUN = google.script.run;
   var cada = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
   // Diseño 179: contacto por correo (hola@sistemapersonal.com o el que diga LIC_CORREO_CONTACTO)
   var correoC = function () { return (datos && datos.contacto) || "hola@sistemapersonal.com"; };
   var mail = function (asunto, cuerpo) { return "mailto:" + correoC() + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo); };
-  google.script.run.withSuccessHandler(function (r) {
+  RUN.withSuccessHandler(function (r) {
     document.documentElement.classList.remove("esperando");
     if (!r || !r.ok) return;
     datos = r;
@@ -740,6 +787,143 @@ footer a { color: inherit; overflow-wrap: anywhere; }
   var gmailOk = function (v) { return /^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(v) && v.length <= 120; };
   var err = function (t) { $("err").textContent = t || ""; $("err").classList.toggle("oculto", !t); };
   var PLAN = "ANUAL";
+  // ── Punto 232 · diseño 369: «Continuar con Google» y el WhatsApp con su país ──
+  // Países (mismo orden y largos que LIC_PAISES_WSP de SP LICENCIAS): [ISO, nombre, código, mín., máx., bandera]
+  // Banderas simples dibujadas aquí (sin imágenes de otros sitios): v = franjas verticales, h = horizontales (color*peso)
+  var PAISES = [
+    ["PE", "Perú", "51", 9, 9, "v:#d91023,#fff,#d91023"], ["MX", "México", "52", 10, 10, "v:#006847,#fff,#ce1126"], ["CO", "Colombia", "57", 10, 10, "h:#fcd116*2,#003893,#ce1126"],
+    ["CL", "Chile", "56", 9, 9, "cl"], ["AR", "Argentina", "54", 10, 11, "h:#74acdf,#fff,#74acdf"], ["BO", "Bolivia", "591", 8, 8, "h:#d52b1e,#f9e300,#007934"],
+    ["EC", "Ecuador", "593", 9, 9, "h:#ffd100*2,#0072ce,#ef3340"], ["VE", "Venezuela", "58", 10, 10, "h:#ffcc00,#00247d,#cf142b"], ["UY", "Uruguay", "598", 8, 8, "uy"],
+    ["PY", "Paraguay", "595", 9, 9, "h:#d52b1e,#fff,#0038a8"], ["BR", "Brasil", "55", 10, 11, "br"], ["CR", "Costa Rica", "506", 8, 8, "h:#002b7f,#fff,#ce1126*2,#fff,#002b7f"],
+    ["PA", "Panamá", "507", 8, 8, "pa"], ["GT", "Guatemala", "502", 8, 8, "v:#4997d0,#fff,#4997d0"], ["HN", "Honduras", "504", 8, 8, "h:#0073cf,#fff,#0073cf"],
+    ["SV", "El Salvador", "503", 8, 8, "h:#0047ab,#fff,#0047ab"], ["NI", "Nicaragua", "505", 8, 8, "h:#0067c6,#fff,#0067c6"], ["DO", "República Dominicana", "1", 10, 10, "do"],
+    ["CU", "Cuba", "53", 8, 8, "cu"], ["PR", "Puerto Rico", "1", 10, 10, "pr"], ["ES", "España", "34", 9, 9, "h:#aa151b,#f1bf00*2,#aa151b"], ["US", "Estados Unidos", "1", 10, 10, "us"]
+  ];
+  var bandera = function (b) {
+    var r = function (x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; }, o = "";
+    var franjas = function (lista, vert) {
+      var p = lista.split(",").map(function (x) { var k = x.split("*"); return [k[0], Number(k[1] || 1)]; }), tot = p.reduce(function (s, x) { return s + x[1]; }, 0), a = 0, t = "";
+      p.forEach(function (x) { var l = (vert ? 30 : 20) * x[1] / tot; t += vert ? r(a, 0, l + .2, 20, x[0]) : r(0, a, 30, l + .2, x[0]); a += l; });
+      return t;
+    };
+    var rayas = function (n, c1, c2) { var t = ""; for (var i = 0; i < n; i++) t += r(0, i * 20 / n, 30, 20 / n + .2, i % 2 ? c2 : c1); return t; };
+    if (/^v:/.test(b)) o = franjas(b.slice(2), true);
+    else if (/^h:/.test(b)) o = franjas(b.slice(2), false);
+    else if (b === "cl") o = r(0, 0, 30, 10, "#fff") + r(0, 10, 30, 10, "#d52b1e") + r(0, 0, 10, 10, "#0039a6") + '<circle cx="5" cy="5" r="2" fill="#fff"/>';
+    else if (b === "uy") o = rayas(9, "#fff", "#0038a8") + r(0, 0, 11, 11, "#fff") + '<circle cx="5.5" cy="5.5" r="3" fill="#fcd116"/>';
+    else if (b === "br") o = r(0, 0, 30, 20, "#009c3b") + '<path d="M15 2 28 10 15 18 2 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/>';
+    else if (b === "pa") o = r(0, 0, 30, 20, "#fff") + r(15, 0, 15, 10, "#d21034") + r(0, 10, 15, 10, "#005293") + '<circle cx="7.5" cy="5" r="2" fill="#005293"/><circle cx="22.5" cy="15" r="2" fill="#d21034"/>';
+    else if (b === "do") o = r(0, 0, 30, 20, "#fff") + r(0, 0, 13, 8, "#002d62") + r(17, 0, 13, 8, "#ce1126") + r(0, 12, 13, 8, "#ce1126") + r(17, 12, 13, 8, "#002d62");
+    else if (b === "cu") o = rayas(5, "#002a8f", "#fff") + '<path d="M0 0 17 10 0 20z" fill="#cf142b"/>';
+    else if (b === "pr") o = rayas(5, "#ed0000", "#fff") + '<path d="M0 0 17 10 0 20z" fill="#0050f0"/>';
+    else if (b === "us") o = rayas(7, "#b22234", "#fff") + r(0, 0, 13, 10.8, "#3c3b6e");
+    return '<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">' + o + "</svg>";
+  };
+  var PAIS = PAISES[0];
+  var ponPais = function (p) {
+    PAIS = p; $("paisB").innerHTML = bandera(p[5]); $("paisC").textContent = "+" + p[2];
+    $("pais").setAttribute("aria-label", "País del WhatsApp: " + p[1] + ", +" + p[2]);
+    $("wspAyuda").textContent = "Solo el número, sin el +" + p[2] + ". Lo usamos solo para confirmar que eres tú.";
+    $("whatsapp").placeholder = p[0] === "PE" ? "987 654 321" : p[3] === 8 ? "1234 5678" : "Tu número";
+  };
+  var sinTilde = function (t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+  var listaPaises = function () {
+    var q = sinTilde($("paisBus").value.trim()), ul = $("paisL"), hay = 0; ul.innerHTML = "";
+    PAISES.forEach(function (p) {
+      if (q && sinTilde(p[1]).indexOf(q) < 0 && ("+" + p[2]).indexOf(q.replace(/^\+?/, "+")) !== 0) return;
+      var li = document.createElement("li"); hay++;
+      li.setAttribute("role", "option"); li.setAttribute("aria-selected", p === PAIS ? "true" : "false"); li.setAttribute("data-iso", p[0]);
+      li.innerHTML = '<span class="band">' + bandera(p[5]) + "</span><span></span><span class=\"c\"></span>";
+      li.children[1].textContent = p[1]; li.children[2].textContent = "+" + p[2];
+      li.addEventListener("click", function () { ponPais(p); abrirPaises(false); wspFormato(); $("whatsapp").focus(); });
+      ul.appendChild(li);
+    });
+    if (!hay) { var n = document.createElement("li"); n.className = "nada"; n.textContent = "No está en la lista. Escríbenos a " + correoC() + "."; ul.appendChild(n); }
+  };
+  var abrirPaises = function (si) {
+    $("paises").classList.toggle("oculto", !si); $("pais").setAttribute("aria-expanded", si ? "true" : "false");
+    if (si) { $("paisBus").value = ""; listaPaises(); try { $("paisBus").focus({ preventScroll: true }); } catch (x) {} }
+  };
+  $("pais").addEventListener("click", function () { abrirPaises($("paises").classList.contains("oculto")); });
+  $("paisBus").addEventListener("input", listaPaises);
+  $("paisBus").addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { abrirPaises(false); $("pais").focus(); }
+    if (e.key === "Enter") { e.preventDefault(); var li = $("paisL").querySelector("li[data-iso]"); if (li) li.click(); }
+  });
+  // El campo acepta solo dígitos (los agrupa de tres en tres para leerlos mejor)
+  var wspDigitos = function () { return $("whatsapp").value.replace(/\D/g, ""); };
+  var wspFormato = function () {
+    var d = wspDigitos().slice(0, PAIS[4]), g = [];
+    for (var i = d.length; i > 0; i -= 3) g.unshift(d.slice(Math.max(0, i - 3), i));
+    $("whatsapp").value = g.join(" ");
+  };
+  $("whatsapp").addEventListener("input", wspFormato);
+  var wspError = function () {
+    var d = wspDigitos(), p = PAIS;
+    if (!d) return "Escribe tu WhatsApp (solo el número).";
+    if (d.length < p[3] || d.length > p[4] || (p[0] === "PE" && d.charAt(0) !== "9")) return p[0] === "PE" ? "Tu WhatsApp de Perú tiene 9 dígitos y empieza con 9." : "Tu WhatsApp de " + p[1] + " tiene " + (p[3] === p[4] ? p[3] : p[3] + " u " + p[4]) + " dígitos (sin el +" + p[2] + ").";
+    return "";
+  };
+  ponPais(PAISES[0]);
+
+  // La cuenta de Google: la librería de Google da una prueba firmada (token) con el nombre y el Gmail; SP WEB y
+  // SP LICENCIAS la revisan con Google. Aquí solo se lee para mostrarla (nunca se guarda).
+  var CUENTA = null, gListo = false;
+  var leerToken = function (t) {
+    try { var p = String(t).split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(p + "===".slice((p.length + 3) % 4))))); } catch (x) { return null; }
+  };
+  var nombreOk = function (n) { return /^[A-Za-zÀ-ÖØ-öø-ÿ' .-]{5,80}$/.test(n) && n.split(" ").length >= 2; };
+  var pista = function () {
+    try { var g = (new URLSearchParams(location.search).get("gm") || "").trim().toLowerCase(); if (/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(g) && g.length <= 130) return g; } catch (x) {}
+    try { return localStorage.getItem("sp_gmail") || ""; } catch (x) { return ""; }
+  };
+  var ponCuenta = function (c) {
+    CUENTA = c;
+    $("form").classList.toggle("sinCuenta", !c);
+    $("gAntes").classList.toggle("oculto", !!c); $("gDespues").classList.toggle("oculto", !c);
+    ["whatsapp", "pais", "acepto", "mYape", "mTarjeta"].forEach(function (k) { $(k).disabled = !c; });
+    if (!c) { $("nombre").value = ""; $("gNomFix").classList.add("oculto"); return; }
+    $("gNom").textContent = c.nombre || c.correo; $("gMail").textContent = c.correo;
+    $("gIni").textContent = (c.nombre || c.correo).trim().charAt(0).toUpperCase();
+    // Google a veces da solo el nombre: entonces se pide completarlo (cimiento 232: se puede corregir antes de pedir)
+    $("nombre").value = c.nombre; $("gNomFix").classList.toggle("oculto", nombreOk(c.nombre));
+    err("");
+  };
+  var gFalla = function (t) { $("gMal").textContent = t; $("gMal").classList.remove("oculto"); };
+  var gIniciar = function () {
+    if (gListo || !datos || !datos.google || !window.google || !google.accounts || !google.accounts.id) return;
+    gListo = true;
+    google.accounts.id.initialize({
+      client_id: datos.google, auto_select: false, cancel_on_tap_outside: true, context: "use", ux_mode: "popup", login_hint: pista() || undefined,
+      callback: function (r) {
+        var p = r && r.credential ? leerToken(r.credential) : null;
+        if (!p || !p.email) return gFalla("No pudimos leer tu cuenta de Google. Intenta de nuevo.");
+        $("gMal").classList.add("oculto");
+        ponCuenta({ idt: r.credential, correo: String(p.email).toLowerCase(), nombre: String(p.name || "").replace(/\s+/g, " ").trim().slice(0, 80) });
+      }
+    });
+    var caja = $("gBoton"), w = Math.max(200, Math.min(400, Math.round(caja.getBoundingClientRect().width) || 320)), falso = $("gFalso");
+    caja.innerHTML = "";
+    google.accounts.id.renderButton(caja, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "pill", logo_alignment: "center", width: w, locale: "es" });
+    // Si Google no dibuja su botón (por ejemplo, la página no está autorizada para ese cliente), no queda un hueco mudo
+    setTimeout(function () {
+      if (CUENTA) return;
+      var visto = Array.prototype.some.call(caja.querySelectorAll("iframe, [role=button]"), function (e) { return e.offsetHeight >= 30; });
+      if (!visto) { caja.innerHTML = ""; caja.appendChild(falso); gFalla("No pudimos abrir Google. Recarga la página o escríbenos a " + correoC() + "."); }
+    }, 5000);
+  };
+  // La librería de Google llega aparte (es la única de afuera que usa la página): se espera hasta 15 s
+  var gEspera = 0, gReloj = setInterval(function () {
+    gEspera += 250; gIniciar();
+    if (gListo) return clearInterval(gReloj);
+    if (gEspera >= 15000) { clearInterval(gReloj); gFalla("No pudimos abrir Google. Recarga la página o escríbenos a " + correoC() + "."); }
+  }, 250);
+  $("gCambiar").addEventListener("click", function () {
+    try { google.accounts.id.disableAutoSelect(); } catch (x) {}
+    ponCuenta(null);
+  });
+  ponCuenta(null);
+
   // Diseño 172b: el texto y el precio del botón según el plan, la pausa o el envío
   var boton = function (txt) {
     var b = $("enviar"), r = datos;
@@ -760,7 +944,7 @@ footer a { color: inherit; overflow-wrap: anywhere; }
   // Cómo pagas: Yape o Plin (QR en este cuadro) o tarjeta (Hotmart, con el mismo Gmail ya escrito)
   var medio = function (m) { $("ck").setAttribute("data-medio", m); $(m === "tarjeta" ? "mTarjeta" : "mYape").checked = true; err(""); };
   cada('input[name="medio"]', function (x) { x.addEventListener("change", function () { medio(x.value); }); });
-  var irAlCuadro = function (m) { medio(m); setTimeout(function () { try { $("correo").focus({ preventScroll: true }); } catch (x) {} }, 600); };
+  var irAlCuadro = function (m) { medio(m); };
   $("bYape").addEventListener("click", function () { irAlCuadro("yape"); });
   $("bTarjeta").addEventListener("click", function () {
     irAlCuadro("tarjeta");
@@ -771,12 +955,10 @@ footer a { color: inherit; overflow-wrap: anywhere; }
     $("vOk").classList.add("oculto"); $("vForm").classList.remove("oculto"); $("ck").setAttribute("data-paso", "1");
     medio("tarjeta"); $("pide").scrollIntoView({ behavior: "auto", block: "start" });
   });
-  try { var gm0 = localStorage.getItem("sp_gmail"); if (gm0 && !$("correo").value) $("correo").value = gm0; } catch (x) {}
-  // Diseño 191: «Quiero mi acceso» de la puerta llega con el Gmail ya escrito
-  try { var gmU = (new URLSearchParams(location.search).get("gm") || "").trim().toLowerCase(); if (/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(gmU) && gmU.length <= 130) $("correo").value = gmU; } catch (x) {}
+  // Diseño 191: el Gmail de «Quiero mi acceso» (?gm=…) o el de la vez pasada solo se le sugiere a Google (login_hint)
   $("tjIr").addEventListener("click", function (e) {
-    var v = $("correo").value.trim().toLowerCase();
-    if (!datos || !datos.tarjeta || !gmailOk(v)) { e.preventDefault(); return err("Escribe tu Gmail (el que usarás en la App)."); }
+    var v = CUENTA ? CUENTA.correo : "";
+    if (!datos || !datos.tarjeta || !gmailOk(v)) { e.preventDefault(); return err("Primero elige tu cuenta de Google."); }
     if (!$("acepto").checked) { e.preventDefault(); return err("Para continuar acepta la política de privacidad y los términos."); }
     err("");
     try { localStorage.setItem("sp_gmail", v); } catch (x) {}
@@ -784,15 +966,18 @@ footer a { color: inherit; overflow-wrap: anywhere; }
   });
   $("form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var d = { nombre: $("nombre").value.trim(), correo: $("correo").value.trim(), whatsapp: $("whatsapp").value.trim(), acepto: $("acepto").checked, sitio: $("sitio").value, tk: (datos && datos.tk) || TK, plan: datos && datos.planes ? PLAN : "" };
-    if (d.nombre.split(/\s+/).length < 2) return err("Escribe tu nombre completo (nombre y apellido).");
-    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.correo)) return err("Escribe tu Gmail (el que usarás en la App).");
-    if (d.whatsapp.replace(/[^\d]/g, "").length < 9) return err("Escribe tu WhatsApp con código de país.");
+    if (!CUENTA) return err("Primero elige tu cuenta de Google.");
+    var d = { idt: CUENTA.idt, nombre: $("nombre").value.replace(/\s+/g, " ").trim(), pais: PAIS[0], numero: wspDigitos(), acepto: $("acepto").checked, sitio: $("sitio").value, tk: (datos && datos.tk) || TK, plan: datos && datos.planes ? PLAN : "" };
+    d.correo = CUENTA.correo;
+    if (!nombreOk(d.nombre)) { $("gNomFix").classList.remove("oculto"); return err("Escribe tu nombre completo (nombre y apellido)."); }
+    var mw = wspError(); if (mw) return err(mw);
     if (!d.acepto) return err("Para continuar acepta la política de privacidad y los términos.");
     err(""); $("enviar").disabled = true; boton("Enviando…");
-    try { localStorage.setItem("sp_gmail", d.correo.toLowerCase()); } catch (x) {}
-    google.script.run.withSuccessHandler(function (r) {
+    try { localStorage.setItem("sp_gmail", d.correo); } catch (x) {}
+    RUN.withSuccessHandler(function (r) {
       $("enviar").disabled = false; boton();
+      // La prueba de Google venció (dura 1 hora) o no pasó: se vuelve a elegir la cuenta
+      if (r && r.google === false) ponCuenta(null);
       if (!r || !r.ok) return err((r && r.error) || "No pudimos enviar tu pedido. Intenta de nuevo.");
       $("vForm").classList.add("oculto"); $("vOk").classList.remove("oculto"); $("ck").setAttribute("data-paso", "3");
       $("okCorreo").textContent = r.correo || d.correo;
@@ -810,7 +995,7 @@ footer a { color: inherit; overflow-wrap: anywhere; }
     }).withFailureHandler(function () {
       $("enviar").disabled = false; boton();
       err("No pudimos enviar tu pedido. Revisa tu conexión e intenta de nuevo.");
-    }).WEB_pedir(d);
+    }).WEB_pedir({ idt: d.idt, nombre: d.nombre, pais: d.pais, numero: d.numero, acepto: d.acepto, sitio: d.sitio, tk: d.tk, plan: d.plan });
   });
   // Diseño 190: lo que responde «Consultar mi pedido»
   var escH = function (x) { var e = document.createElement("span"); e.textContent = String(x === undefined || x === null ? "" : x); return e.innerHTML; };
@@ -823,7 +1008,7 @@ footer a { color: inherit; overflow-wrap: anywhere; }
     if (!ped || !gm) { $("cErr").textContent = "Escribe tu número de pedido y tu Gmail."; return; }
     $("cErr").textContent = ""; $("cIr").disabled = true; $("cIr").textContent = "Consultando…";
     var fin = function () { $("cIr").disabled = false; $("cIr").textContent = "Consultar"; };
-    google.script.run.withSuccessHandler(function (r) {
+    RUN.withSuccessHandler(function (r) {
       fin();
       if (!r || !r.ok) { $("cErr").textContent = (r && r.error) || "No pudimos consultar. Intenta de nuevo en un momento."; return; }
       if (r.estado === "PENDIENTE") cRes("pendiente", "⏳ PENDIENTE", "Recibimos tu pedido" + (r.fecha ? " el <b>" + escH(r.fecha) + (r.hora ? " a las " + escH(r.hora) : "") + "</b>" : "") + ". Aún estamos confirmando tu pago. Te escribiremos a <b>" + escH(gm) + "</b> apenas lo confirmemos (8 a. m. a 10 p. m.).");
